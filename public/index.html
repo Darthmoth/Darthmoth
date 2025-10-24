@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Darthmoth - Multiplayer Tag Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Main Menu Screen -->
+  <div id="mainMenu" class="screen active">
+    <div class="container">
+      <h1>DARTHMOTH TAG</h1>
+      <div class="menu-options">
+        <input type="text" id="playerName" placeholder="Enter your name" maxlength="12" />
+        <button id="createGameBtn" class="btn btn-primary">Create Game</button>
+        <div class="divider">OR</div>
+        <input type="text" id="gameCodeInput" placeholder="Enter game code" maxlength="6" />
+        <button id="joinGameBtn" class="btn btn-secondary">Join Game</button>
+      </div>
+      <div id="errorMessage" class="error-message"></div>
+    </div>
+  </div>
+
+  <!-- Lobby Screen -->
+  <div id="lobbyScreen" class="screen">
+    <div class="container">
+      <h2>Game Lobby</h2>
+      <div class="game-code-display">
+        <span>Game Code:</span>
+        <span id="lobbyGameCode" class="game-code"></span>
+      </div>
+      <div class="player-list">
+        <h3>Players (<span id="playerCount">0</span>/10)</h3>
+        <div id="playerListContainer"></div>
+      </div>
+      <div class="lobby-actions">
+        <button id="startGameBtn" class="btn btn-primary" style="display: none;">Start Game</button>
+        <button id="leaveLobbyBtn" class="btn btn-secondary">Leave Lobby</button>
+      </div>
+      <div class="lobby-info">Waiting for host to start the game... (minimum 2 players)</div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="gameScreen" class="screen">
+    <div id="gameUI">
+      <div id="timerDisplay"></div>
+      <div id="gameInfo"></div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Mobile Controls -->
+    <div id="mobileControls" class="mobile-controls">
+      <div class="control-left">
+        <button class="control-btn" id="leftBtn">◄</button>
+        <button class="control-btn" id="rightBtn">►</button>
+      </div>
+      <div class="control-right">
+        <button class="control-btn" id="jumpBtn">JUMP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameOverScreen" class="screen">
+    <div class="container">
+      <h2 id="gameOverTitle">Game Over</h2>
+      <div id="gameOverMessage"></div>
+      <button id="backToMenuBtn" class="btn btn-primary">Back to Menu</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
